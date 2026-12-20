@@ -1,1 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly Academic Schedule | Gokul S.P (26019369)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #eef4f8;
+      --ink-primary: #0f172a;
+      --ink-muted: #475569;
+      --navy-deep: #0f172a;
+      --navy-mid: #1e3a5f;
+      --teal-accent: #0d9488;
+      --card-surface: #ffffff;
+      --border-soft: #d7e3ec;
+    }
 
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top left, #dbeafe 0%, #eef4f8 42%, #e6f4f1 100%);
+      color: var(--ink-primary);
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .hero-banner {
+      background: linear-gradient(125deg, var(--navy-deep) 0%, var(--navy-mid) 62%, var(--teal-accent) 100%);
+      color: #f8fafc;
+      border-radius: 1.25rem;
+      padding: 2rem 2.25rem;
+      box-shadow: 0 18px 40px -18px rgba(15, 23, 42, 0.45);
+    }
+
+    .student-chip {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(8px);
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+      font-size: 0.875rem;
+    }
+
+    .stat-card {
+      background: var(--card-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 1rem;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 6px 18px -12px rgba(15, 23, 42, 0.18);
+    }
+
+    .stat-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--navy-mid);
+      line-height: 1.1;
+    }
+
+    .panel-card {
+      background: var(--card-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 1.25rem;
+      box-shadow: 0 12px 30px -18px rgba(15, 23, 42, 0.22);
+      overflow: hidden;
+    }
+
+    .schedule-table thead th {
+      background: #10243d;
+      color: #f8fafc;
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      border-color: #1e3a5f;
+      padding: 0.9rem 0.65rem;
+      vertical-align: middle;
+    }
+
+    .schedule-table tbody td,
+    .schedule-table tbody th {
+      border-color: #e2eaf2;
+      padding: 0.72rem 0.55rem;
+      vertical-align: middle;
+    }
+
+    .day-cell {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      background: #f4f8fb !important;
+      color: var(--navy-mid);
+      letter-spacing: 0.04em;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .slot-pill {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 54px;
+      border-radius: 0.75rem;
+      padding: 0.4rem 0.5rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .slot-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px -8px rgba(15, 23, 42, 0.35);
+    }
+
+    .slot-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    .tag-pyt { background: #e0f2fe; color: #0c4a6e; border: 1px solid #bae6fd; }
+    .tag-fwad { background: #dcfce7; color: #14532d; border: 1px solid #bbf7d0; }
+    .tag-fcc { background: #fef3c7; color: #78350f; border: 1px solid #fde68a; }
+    .tag-cm { background: #ede9fe; color: #4c1d95; border: 1px solid #ddd6fe; }
+    .tag-ca { background: #ffe4e6; color: #881337; border: 1px solid #fecdd3; }
+    .tag-edm { background: #ccfbf1; color: #134e4a; border: 1px solid #99f6e4; }
+    .tag-open {
+      background: #f8fafc;
+      color: #64748b;
+      border: 1px dashed #cbd5e1;
+      font-weight: 500;
+      font-size: 0.8rem;
+    }
+    .tag-lunch {
+      background: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%);
+      color: #9a3412;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      font-size: 0.82rem;
+    }
+
+    .row-dimmed {
+      opacity: 0.32;
+      transition: opacity 0.2s ease;
+    }
+
+    .filter-btn.active {
+      background-color: var(--navy-mid);
+      color: #fff;
+      border-color: var(--navy-mid);
+    }
+
+    .directory-table thead th {
+      background: #eef5f9;
+      color: var(--navy-deep);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    footer {
+      color: var(--ink-muted);
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container py-4 py-md-5">
+    <!-- Hero Header -->
+    <header class="hero-banner mb-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+          <span class="badge rounded-pill text-bg-light text-dark mb-2 px-3 py-1 fw-semibold">
+            Saveetha Engineering College
+          </span>
+          <h1 class="h2 fw-bold mb-1">Weekly Academic Schedule</h1>
+          <p class="mb-0 text-white-50">CAMU Portal Timetable &amp; Course Directory &middot; Bootstrap 5 Edition</p>
+        </div>
+        <div class="d-flex flex-column align-items-md-end gap-2">
+          <div class="student-chip fw-semibold">Gokul S.P &nbsp;|&nbsp; Ref No: <span class="mono">26019369</span></div>
+          <small class="text-white-50">Academic Term &middot; 2026&ndash;2027</small>
+        </div>
+      </div>
+    </header>
+
+    <!-- Quick Stats -->
+    <section class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="text-uppercase small text-secondary fw-semibold">Enrolled Courses</div>
+          <div class="stat-value mt-1">6</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="text-uppercase small text-secondary fw-semibold">Weekly Sessions</div>
+          <div class="stat-value mt-1">14</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="text-uppercase small text-secondary fw-semibold">Open Study Blocks</div>
+          <div class="stat-value mt-1">10</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="text-uppercase small text-secondary fw-semibold">Active Days</div>
+          <div class="stat-value mt-1">Mon&ndash;Sat</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weekly Timetable Card -->
+    <section class="panel-card mb-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 p-3 p-md-4 border-bottom">
+        <div>
+          <h2 class="h5 fw-bold mb-0">Timetable Overview</h2>
+          <small class="text-secondary">Filter by day to focus on a specific daily plan.</small>
+        </div>
+        <div class="btn-group btn-group-sm flex-wrap" role="group" aria-label="Filter day">
+          <button type="button" class="btn btn-outline-secondary filter-btn active" data-day="ALL">All</button>
+          <button type="button" class="btn btn-outline-secondary filter-btn" data-day="MON">Mon</button>
+          <button type="button" class="btn btn-outline-secondary filter-btn" data-day="TUE">Tue</button>
+          <button type="button" class="btn btn-outline-secondary filter-btn" data-day="WED">Wed</button>
+          <button type="button" class="btn btn-outline-secondary filter-btn" data-day="THU">Thu</button>
+          <button type="button" class="btn btn-outline-secondary filter-btn" data-day="FRI">Fri</button>
+          <button type="button" class="btn btn-outline-secondary filter-btn" data-day="SAT">Sat</button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-bordered text-center align-middle mb-0 schedule-table">
+          <thead>
+            <tr>
+              <th style="width: 11%;">Day</th>
+              <th style="width: 18%;">8:00 AM &ndash; 9:30 AM</th>
+              <th style="width: 18%;">9:45 AM &ndash; 11:15 AM</th>
+              <th style="width: 8%;">12:00 &ndash; 1:00</th>
+              <th style="width: 18%;">1:15 PM &ndash; 3:00 PM</th>
+              <th style="width: 18%;">3:00 PM &ndash; 4:30 PM</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-row="MON">
+              <th class="day-cell">Monday</th>
+              <td><div class="slot-pill tag-pyt">PYT<span class="slot-sub">19AI301</span></div></td>
+              <td><div class="slot-pill tag-fcc">FCC<span class="slot-sub">19CS547</span></div></td>
+              <td rowspan="6" class="tag-lunch p-2">LUNCH</td>
+              <td><div class="slot-pill tag-open">Open Study</div></td>
+              <td><div class="slot-pill tag-ca">CA<span class="slot-sub">19CS305</span></div></td>
+            </tr>
+            <tr data-row="TUE">
+              <th class="day-cell">Tuesday</th>
+              <td><div class="slot-pill tag-pyt">PYT<span class="slot-sub">19AI301</span></div></td>
+              <td><div class="slot-pill tag-cm">C&amp;M<span class="slot-sub">19MA201</span></div></td>
+              <td><div class="slot-pill tag-cm">C&amp;M<span class="slot-sub">19MA201</span></div></td>
+              <td><div class="slot-pill tag-open">Open Study</div></td>
+            </tr>
+            <tr data-row="WED">
+              <th class="day-cell">Wednesday</th>
+              <td><div class="slot-pill tag-fcc">FCC<span class="slot-sub">19CS547</span></div></td>
+              <td><div class="slot-pill tag-open">Open Study</div></td>
+              <td><div class="slot-pill tag-pyt">PYT<span class="slot-sub">19AI301</span></div></td>
+              <td><div class="slot-pill tag-ca">CA<span class="slot-sub">19CS305</span></div></td>
+            </tr>
+            <tr data-row="THU">
+              <th class="day-cell">Thursday</th>
+              <td><div class="slot-pill tag-open">Open Study</div></td>
+              <td><div class="slot-pill tag-open">Open Study</div></td>
+              <td><div class="slot-pill tag-edm">EDM<span class="slot-sub">19EY701</span></div></td>
+              <td><div class="slot-pill tag-open">Open Study</div></td>
+            </tr>
+            <tr data-row="FRI">
+              <th class="day-cell">Friday</th>
+              <td><div class="slot-pill tag-edm">EDM<span class="slot-sub">19EY701</span></div></td>
+              <td><div class="slot-pill tag-open">Open Study</div></td>
+              <td><div class="slot-pill tag-fwad">FWAD<span class="slot-sub">19AI414</span></div></td>
+              <td><div class="slot-pill tag-open">Open Study</div></td>
+            </tr>
+            <tr data-row="SAT">
+              <th class="day-cell">Saturday</th>
+              <td><div class="slot-pill tag-open">Open Study</div></td>
+              <td><div class="slot-pill tag-fwad">FWAD<span class="slot-sub">19AI414</span></div></td>
+              <td><div class="slot-pill tag-fwad">FWAD<span class="slot-sub">19AI414</span></div></td>
+              <td><div class="slot-pill tag-open">Open Study</div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Course Directory Card -->
+    <section class="panel-card">
+      <div class="p-3 p-md-4 border-bottom">
+        <h2 class="h5 fw-bold mb-0">Course Directory</h2>
+        <small class="text-secondary">Complete list of registered subjects and weekly session counts.</small>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 directory-table">
+          <thead>
+            <tr>
+              <th class="ps-4">#</th>
+              <th>Course Code</th>
+              <th>Course Title</th>
+              <th>Tag</th>
+              <th class="text-center pe-4">Sessions / Week</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="ps-4 text-secondary">01</td>
+              <td class="mono fw-semibold">19AI414</td>
+              <td>Fundamentals of Web Application Development</td>
+              <td><span class="badge rounded-pill tag-fwad px-3 py-2">FWAD</span></td>
+              <td class="text-center pe-4 fw-semibold">3</td>
+            </tr>
+            <tr>
+              <td class="ps-4 text-secondary">02</td>
+              <td class="mono fw-semibold">19CS547</td>
+              <td>Fundamentals of CryptoCurrency</td>
+              <td><span class="badge rounded-pill tag-fcc px-3 py-2">FCC</span></td>
+              <td class="text-center pe-4 fw-semibold">2</td>
+            </tr>
+            <tr>
+              <td class="ps-4 text-secondary">03</td>
+              <td class="mono fw-semibold">19MA201</td>
+              <td>Calculus And Matrix Algebra</td>
+              <td><span class="badge rounded-pill tag-cm px-3 py-2">C&amp;M</span></td>
+              <td class="text-center pe-4 fw-semibold">2</td>
+            </tr>
+            <tr>
+              <td class="ps-4 text-secondary">04</td>
+              <td class="mono fw-semibold">19AI301</td>
+              <td>Python Programming</td>
+              <td><span class="badge rounded-pill tag-pyt px-3 py-2">PYT</span></td>
+              <td class="text-center pe-4 fw-semibold">3</td>
+            </tr>
+            <tr>
+              <td class="ps-4 text-secondary">05</td>
+              <td class="mono fw-semibold">19CS305</td>
+              <td>Computer Architecture</td>
+              <td><span class="badge rounded-pill tag-ca px-3 py-2">CA</span></td>
+              <td class="text-center pe-4 fw-semibold">2</td>
+            </tr>
+            <tr>
+              <td class="ps-4 text-secondary">06</td>
+              <td class="mono fw-semibold">19EY701</td>
+              <td>Engineering Design and Modelling</td>
+              <td><span class="badge rounded-pill tag-edm px-3 py-2">EDM</span></td>
+              <td class="text-center pe-4 fw-semibold">2</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="text-center mt-4 pt-2">
+      &copy; 2026 <strong>Gokul S.P</strong> (Ref No: <span class="mono">26019369</span>) &middot; Saveetha Engineering College &middot; Responsive CAMU Schedule
+    </footer>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const rows = document.querySelectorAll('tbody tr[data-row]');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.day;
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        rows.forEach((row) => {
+          if (selected === 'ALL' || row.dataset.row === selected) {
+            row.classList.remove('row-dimmed');
+          } else {
+            row.classList.add('row-dimmed');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
