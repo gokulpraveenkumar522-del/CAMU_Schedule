@@ -149,7 +149,7 @@ Full source code is located in [`camu/timetable/static/schedule.html`](camu/time
 
 ## OUTPUT
 
-
+![CAMU Weekly Class Timetable Output](output_camu.png)
 
 ## RESULT
 
